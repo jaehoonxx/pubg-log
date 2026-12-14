@@ -1,0 +1,13 @@
+modules = ["python-3.11"]
+run = "streamlit run app.py --server.address=0.0.0.0 --server.port=8080 --server.headless=true"
+
+[nix]
+channel = "stable-24_05"
+
+[[ports]]
+localPort = 8080
+externalPort = 80
+
+[deployment]
+run = ["sh", "-c", "streamlit run app.py --server.address=0.0.0.0 --server.port=8080 --server.headless=true"]
+deploymentTarget = "cloudrun"
